@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head></head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Christmas Wonderland</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Snow Canvas -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Background Music -->
+    <audio id="christmasMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-jingle-bells-311.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-christmas-time-312.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="title-main">Christmas</span>
+                <span class="title-wonderland">Wonderland</span>
+            </h1>
+            <p class="subtitle">Where dreams come true and hearts are filled with joy</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button class="control-btn" id="musicToggle">
+                <i class="fas fa-music"></i>
+                <span class="btn-label">Music</span>
+            </button>
+            <button class="control-btn" id="snowControlsToggle">
+                <i class="fas fa-snowflake"></i>
+                <span class="btn-label">Snow</span>
+            </button>
+            <button class="control-btn" id="treeLightsToggle">
+                <i class="fas fa-lightbulb"></i>
+                <span class="btn-label">Lights</span>
+            </button>
+        </div>
+
+        <!-- Controls Content -->
+        <div class="controls-content" id="controlsContent">
+            <div class="controls-header">
+                <h3><i class="fas fa-sliders-h"></i> Snow Controls</h3>
+                <button class="close-controls" id="closeControls">&times;</button>
+            </div>
+            <div class="control-group">
+                <label>Snow Density: <span id="densityValue">350</span></label>
+                <input type="range" id="snowDensity" min="50" max="800" value="350">
+            </div>
+            <div class="control-group">
+                <label>Snow Speed: <span id="speedValue">1.0</span></label>
+                <input type="range" id="snowSpeed" min="0.5" max="3" step="0.1" value="1.0">
+            </div>
+            <div class="control-group">
+                <label>Snowflake Size: <span id="sizeValue">1.5</span></label>
+                <input type="range" id="snowSize" min="0.5" max="5" step="0.1" value="1.5">
+            </div>
+            <div class="control-buttons">
+                <button class="cta-btn secondary" id="randomizeSnow">
+                    <i class="fas fa-random"></i> Random
+                </button>
+                <button class="cta-btn primary" id="blizzardMode">
+                    <i class="fas fa-wind"></i> Blizzard
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Christmas Tree Side -->
+            <div class="tree-side">
+                <div class="tree-container">
+                    <div class="christmas-tree">
+                        <div class="tree-layer layer-1"></div>
+                        <div class="tree-layer layer-2"></div>
+                        <div class="tree-layer layer-3"></div>
+                        <div class="tree-layer layer-4"></div>
+                        <div class="tree-layer layer-5"></div>
+                        <div class="tree-trunk"></div>
+                        <div class="tree-star"></div>
+                        <div class="tree-lights" id="treeLights"></div>
+                        <div class="tree-ornaments" id="treeOrnaments"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snowman Side -->
+            <div class="snowman-side">
+                <div class="snowman-container">
+                    <div class="snowman">
+                        <div class="snowman-base"></div>
+                        <div class="snowman-body"></div>
+                        <div class="snowman-head"></div>
+                        <div class="snowman-hat"></div>
+                        <div class="snowman-hat-top"></div>
+                        <div class="snowman-hat-pom"></div>
+                        <div class="snowman-eye eye-left"></div>
+                        <div class="snowman-eye eye-right"></div>
+                        <div class="snowman-nose"></div>
+                        <div class="snowman-mouth"></div>
+                        <div class="snowman-button button-1"></div>
+                        <div class="snowman-button button-2"></div>
+                        <div class="snowman-button button-3"></div>
+                        <div class="snowman-arm arm-left"></div>
+                        <div class="snowman-arm arm-right"></div>
+                        <div class="snowman-scarf"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gifts Section -->
+            <div class="gifts-section">
+                <div class="gift gift-1" data-gift="1">
+                    <div class="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon ribbon-horizontal"></div>
+                        <div class="gift-ribbon ribbon-vertical"></div>
+                        <div class="gift-bow"></div>
+                    </div>
+                </div>
+
+                <div class="gift gift-2" data-gift="2">
+                    <div class="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon ribbon-horizontal"></div>
+                        <div class="gift-ribbon ribbon-vertical"></div>
+                        <div class="gift-bow"></div>
+                    </div>
+                </div>
+
+                <div class="gift gift-3" data-gift="3">
+                    <div class="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon ribbon-horizontal"></div>
+                        <div class="gift-ribbon ribbon-vertical"></div>
+                        <div class="gift-bow"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Gift Modals -->
+        <div class="modal" id="giftModal1">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-header">
+                    <h2><i class="fas fa-heart"></i> A Christmas Letter</h2>
+                </div>
+                <div class="letter-container">
+                    <div class="letter-envelope"></div>
+                    <div class="letter-stamp">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="letter-content">
+                        <div class="letter-hearts">
+                            <span class="letter-heart">❤️</span>
+                            <span class="letter-heart">❤️</span>
+                            <span class="letter-heart">❤️</span>
+                        </div>
+                        <div class="letter-text">
+                            <p>My Dearest,</p>
+                            <p>As the snow gently falls outside, painting the world in white, I find myself thinking of
+                                you and the warmth you bring to my life.</p>
+                            <p>You are the most beautiful gift I've ever received. May this Christmas wrap you in
+                                comfort and fill your heart with joy.</p>
+                            <p>Your laughter is my favorite melody, your smile my brightest light.</p>
+                        </div>
+                        <div class="letter-signature">
+                            With all my love
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="giftModal2">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-header">
+                    <h2><i class="fas fa-camera"></i> Memory Lane</h2>
+                </div>
+                <div class="photo-frame">
+                    <div class="photo-content" style="padding: 0; position: relative;">
+                        <!-- Christmas Tree Photo -->
+                        <img src="img.jpg" alt="Christmas Tree"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0, 0, 0, 0.7); color: white; padding: 15px; text-align: center;">
+                            <div style="font-family: 'Dancing Script', cursive; font-size: 1.5rem;">Our Special
+                                Christmas</div>
+                            <div style="font-size: 0.9rem;">December 25, 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="giftModal3">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-header">
+                    <h2><i class="fas fa-star"></i> Christmas Magic</h2>
+                </div>
+                <div class="surprise-content">
+                    <div class="surprise-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="surprise-text">
+                        <p>✨ You've unlocked Christmas Magic! ✨</p>
+                        <p>May your days be merry and bright, your heart be light, and your Christmas be filled with
+                            magical moments.</p>
+                    </div>
+                    <button class="magic-button" id="magicButton">
+                        <i class="fas fa-magic"></i> Create Magic
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Click gifts for surprises | Drag mouse to create wind currents | Merry Christmas! 🎄✨</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

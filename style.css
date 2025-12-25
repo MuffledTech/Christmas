@@ -1,0 +1,1360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box- sizing: border - box;
+}
+
+body {
+    font - family: 'Poppins', sans - serif;
+    background: linear - gradient(135deg, #0b1d2a 0 %, #02080d 100 %);
+    color: white;
+    overflow - x: hidden;
+    min - height: 100vh;
+    cursor: default ;
+}
+
+/* Snow Canvas */
+#snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100 %;
+    height: 100 %;
+    z - index: 1;
+    pointer - events: none;
+}
+
+/* Container */
+.container {
+    position: relative;
+    z - index: 2;
+    width: 100 %;
+    min - height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex - direction: column;
+}
+
+/* Header */
+.header {
+    text - align: center;
+    padding: 20px 0;
+    z - index: 10;
+    position: relative;
+}
+
+.title {
+    font - family: 'Mountains of Christmas', cursive;
+    font - size: clamp(2.5rem, 8vw, 5.5rem);
+    margin - bottom: 10px;
+    line - height: 1;
+    text - shadow: 0 0 30px rgba(255, 204, 0, 0.6);
+}
+
+.title - main {
+    color: #ffcc00;
+    animation: glow 3s infinite alternate;
+}
+
+.title - wonderland {
+    color: #4dccff;
+    animation: glow 3s infinite alternate - reverse;
+}
+
+.subtitle {
+    font - size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(255, 255, 255, 0.85);
+    margin - top: 10px;
+    font - weight: 300;
+    font - family: 'Dancing Script', cursive;
+}
+
+/* Control Panel */
+.control - panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex - direction: column;
+    gap: 10px;
+    z - index: 100;
+}
+
+.control - btn {
+    width: 55px;
+    height: 55px;
+    border - radius: 50 %;
+    background: rgba(0, 30, 60, 0.85);
+    border: 2px solid rgba(77, 204, 255, 0.4);
+    color: #4dccff;
+    display: flex;
+    flex - direction: column;
+    align - items: center;
+    justify - content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font - size: 1.2rem;
+    box - shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.control - btn:hover {
+    transform: scale(1.1);
+    border - color: #4dccff;
+    background: rgba(0, 40, 80, 0.9);
+}
+
+.control - btn.active {
+    background: rgba(77, 204, 255, 0.2);
+    border - color: #4dccff;
+    color: white;
+}
+
+.btn - label {
+    font - size: 0.6rem;
+    margin - top: 4px;
+    font - weight: 500;
+}
+
+/* Controls Content */
+.controls - content {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: rgba(0, 30, 60, 0.95);
+    backdrop - filter: blur(10px);
+    border - radius: 15px;
+    padding: 20px;
+    width: 300px;
+    max - width: calc(100vw - 40px);
+    z - index: 99;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box - shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    display: none;
+    animation: slideIn 0.3s ease;
+}
+
+.controls - content.active {
+    display: block;
+}
+
+.controls - header {
+    display: flex;
+    justify - content: space - between;
+    align - items: center;
+    margin - bottom: 20px;
+    padding - bottom: 15px;
+    border - bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controls - header h3 {
+    color: #4dccff;
+    font - size: 1.2rem;
+    display: flex;
+    align - items: center;
+    gap: 10px;
+}
+
+.close - controls {
+    background: none;
+    border: none;
+    color: #ff3366;
+    font - size: 1.8rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    border - radius: 50 %;
+    transition: all 0.3s;
+}
+
+.close - controls:hover {
+    background: rgba(255, 51, 102, 0.1);
+    transform: rotate(90deg);
+}
+
+.control - group {
+    margin - bottom: 15px;
+}
+
+.control - group label {
+    display: block;
+    margin - bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font - size: 0.9rem;
+}
+
+.control - group label span {
+    color: #ffcc00;
+    font - weight: 600;
+    margin - left: 5px;
+}
+
+input[type = "range"] {
+    width: 100 %;
+    height: 6px;
+    -webkit - appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    border - radius: 4px;
+    outline: none;
+}
+
+input[type = "range"]:: -webkit - slider - thumb {
+    -webkit - appearance: none;
+    width: 18px;
+    height: 18px;
+    border - radius: 50 %;
+    background: #ff3366;
+    cursor: pointer;
+    border: 3px solid white;
+    box - shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.control - buttons {
+    display: grid;
+    grid - template - columns: 1fr 1fr;
+    gap: 10px;
+    margin - top: 20px;
+}
+
+.cta - btn {
+    padding: 10px 15px;
+    border: none;
+    border - radius: 8px;
+    cursor: pointer;
+    font - weight: 600;
+    font - size: 0.9rem;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.cta - btn.primary {
+    background: linear - gradient(135deg, #ff3366, #ff6699);
+    color: white;
+    box - shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+}
+
+.cta - btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cta - btn:hover {
+    transform: translateY(-3px);
+}
+
+.cta - btn.primary:hover {
+    box - shadow: 0 8px 20px rgba(255, 51, 102, 0.4);
+}
+
+.cta - btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Main Content Area */
+.main - content {
+    flex: 1;
+    display: grid;
+    grid - template - columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0 20px;
+    position: relative;
+    margin - bottom: 100px;
+}
+
+/* Christmas Tree Side */
+.tree - side {
+    display: flex;
+    align - items: flex - end;
+    justify - content: center;
+    position: relative;
+}
+
+.tree - container {
+    position: relative;
+    width: min(380px, 90 %);
+    height: min(500px, 70vh);
+    filter: drop - shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+}
+
+.christmas - tree {
+    position: relative;
+    width: 100 %;
+    height: 100 %;
+}
+
+.tree - layer {
+    position: absolute;
+    background: linear - gradient(to bottom, #0a5c2a, #0b8c3c);
+    clip - path: polygon(50 % 0 %, 0 % 100 %, 100 % 100 %);
+    box - shadow:
+        inset 0 - 10px 20px rgba(0, 0, 0, 0.3),
+        inset 0 10px 20px rgba(255, 255, 255, 0.1),
+            0 5px 20px rgba(0, 0, 0, 0.2);
+    border - radius: 3px;
+}
+
+.layer - 1 {
+    width: 80 %;
+    height: 28 %;
+    bottom: 0;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: linear - gradient(to bottom, #0a5c2a, #0b8c3c);
+}
+
+.layer - 2 {
+    width: 66 %;
+    height: 26 %;
+    bottom: 22 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: linear - gradient(to bottom, #0b6e33, #0c9a42);
+}
+
+.layer - 3 {
+    width: 53 %;
+    height: 24 %;
+    bottom: 40 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: linear - gradient(to bottom, #0c803c, #0da84a);
+}
+
+.layer - 4 {
+    width: 40 %;
+    height: 22 %;
+    bottom: 56 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: linear - gradient(to bottom, #0d9245, #0eb652);
+}
+
+.layer - 5 {
+    width: 26 %;
+    height: 20 %;
+    bottom: 70 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: linear - gradient(to bottom, #0ea44e, #0fc45a);
+
+}
+
+.tree - trunk {
+    position: absolute;
+    width: 10 %;
+    height: 30 %;
+    background: linear - gradient(to bottom, #8B4513, #A0522D);
+    bottom: -50px;
+    left: 50 %;
+    transform: translateX(-50 %);
+
+    border - radius: 8px;
+    box - shadow: inset 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.tree - star {
+    position: absolute;
+    width: 16 %;
+    height: 12 %;
+    background: #ffcc00;
+    clip - path: polygon(50 % 0 %, 61 % 35 %, 98 % 35 %, 68 % 57 %, 79 % 91 %, 50 % 70 %, 21 % 91 %, 32 % 57 %, 2 % 35 %, 39 % 35 %);
+    bottom: 82 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    animation: starGlow 4s infinite alternate;
+    box - shadow:
+    0 0 30px #ffcc00,
+        0 0 60px rgba(255, 204, 0, 0.4);
+    z - index: 15;
+}
+
+.tree - lights {
+    position: absolute;
+    width: 100 %;
+    height: 100 %;
+    pointer - events: none;
+    z - index: 10;
+}
+
+.tree - light {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border - radius: 50 %;
+    background: currentColor;
+    box - shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+    animation: lightTwinkle 2s infinite alternate;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z - index: 15;
+}
+
+.tree - light.active {
+    opacity: 1;
+}
+
+.tree - ornaments {
+    position: absolute;
+    width: 100 %;
+    height: 100 %;
+    pointer - events: none;
+    z - index: 10;
+}
+
+.ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border - radius: 50 %;
+    box - shadow:
+        inset 0 - 8px 12px rgba(0, 0, 0, 0.3),
+        0 5px 10px rgba(0, 0, 0, 0.2);
+    animation: ornamentFloat 6s ease -in -out infinite;
+    z - index: 15;
+}
+
+.ornament.red {
+    background: radial - gradient(circle at 30 % 30 %, #ff3366, #cc0044);
+}
+
+.ornament.blue {
+    background: radial - gradient(circle at 30 % 30 %, #4dccff, #0088cc);
+}
+
+.ornament.gold {
+    background: radial - gradient(circle at 30 % 30 %, #ffcc00, #cc9900);
+}
+
+.ornament.silver {
+    background: radial - gradient(circle at 30 % 30 %, #e0e0e0, #a0a0a0);
+}
+
+/* Snowman Side */
+.snowman - side {
+    display: flex;
+    align - items: flex - end;
+    justify - content: center;
+    position: relative;
+}
+
+.snowman - container {
+    position: relative;
+    width: min(350px, 80 %);
+    height: min(500px, 70vh);
+    animation: float 8s ease -in -out infinite;
+}
+
+.snowman {
+    position: relative;
+    width: 100 %;
+    height: 100 %;
+    cursor: pointer;
+    filter: drop - shadow(0 10px 25px rgba(0, 0, 0, 0.2));
+}
+
+.snowman - base {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: radial - gradient(circle at 30 % 30 %, white, #f0f0f0);
+    border - radius: 50 %;
+    bottom: 0;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 40px rgba(255, 255, 255, 0.9);
+}
+
+.snowman - body {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: radial - gradient(circle at 30 % 30 %, white, #f0f0f0);
+    border - radius: 50 %;
+    bottom: 140px;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 40px rgba(255, 255, 255, 0.9);
+}
+
+.snowman - head {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial - gradient(circle at 30 % 30 %, white, #f0f0f0);
+    border - radius: 50 %;
+    bottom: 250px;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 40px rgba(255, 255, 255, 0.9);
+}
+
+.snowman - hat {
+    position: absolute;
+    width: 130px;
+    height: 20px;
+    background: #222;
+    border - radius: 5px;
+    bottom: 340px;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.snowman - hat - top {
+    position: absolute;
+    width: 80px;
+    height: 40px;
+    background: #222;
+    border - radius: 5px 5px 0 0;
+    bottom: 360px;
+    left: 50 %;
+    transform: translateX(-50 %);
+}
+
+.snowman - hat - pom {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #ff3366;
+    border - radius: 50 %;
+    bottom: 395px;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow: 0 0 20px rgba(255, 51, 102, 0.6);
+    animation: pomBob 2s ease -in -out infinite;
+}
+
+.snowman - eye {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #222;
+    border - radius: 50 %;
+    bottom: 310px;
+    animation: blink 4s infinite;
+}
+
+.eye - left {
+    left: 135px;
+}
+
+.eye - right {
+    right: 135px;
+}
+
+.snowman - nose {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border - left: 10px solid transparent;
+    border - right: 10px solid transparent;
+    border - bottom: 25px solid #ff9933;
+    bottom: 295px;
+    left: 50 %;
+    transform: translateX(-50 %) rotate(180deg);
+    filter: drop - shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+}
+
+.snowman - mouth {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    border: 5px solid #222;
+    border - radius: 50 %;
+    border - top: none;
+    border - left: none;
+    border - right: none;
+    bottom: 280px;
+    left: 50 %;
+    transform: translateX(-50 %);
+}
+
+.snowman - button {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #222;
+    border - radius: 50 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.button - 1 {
+    bottom: 220px;
+}
+
+.button - 2 {
+    bottom: 190px;
+}
+
+.button - 3 {
+    bottom: 160px;
+}
+
+.snowman - arm {
+    position: absolute;
+    width: 100px;
+    height: 10px;
+    background: #8B4513;
+    border - radius: 5px;
+    bottom: 200px;
+    animation: armWave 4s ease -in -out infinite;
+}
+
+.arm - left {
+    left: 40px;
+    transform: rotate(30deg);
+    transform - origin: right center;
+}
+
+.arm - right {
+    right: 40px;
+    transform: rotate(-30deg);
+    transform - origin: left center;
+    animation - delay: 0.5s;
+}
+
+.snowman - scarf {
+    position: absolute;
+    width: 120px;
+    height: 25px;
+    background: #ff3366;
+    border - radius: 12px;
+    bottom: 130px;
+    left: 50 %;
+    transform: translateX(-50 %);
+    box - shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Gifts Section */
+.gifts - section {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify - content: center;
+    gap: 20px;
+    z - index: 20;
+    flex - wrap: wrap;
+    padding: 0 20px;
+}
+
+.gift {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    cursor: pointer;
+    animation: giftFloat 5s ease -in -out infinite;
+    transition: all 0.3s ease;
+}
+
+.gift:hover {
+    transform: translateY(-20px) scale(1.15);
+    animation - play - state: paused;
+}
+
+.gift: nth - child(2) {
+    animation - delay: 0.8s;
+}
+
+.gift: nth - child(3) {
+    animation - delay: 1.6s;
+}
+
+.gift - box {
+    position: relative;
+    width: 100 %;
+    height: 100 %;
+}
+
+.gift - body {
+    position: absolute;
+    width: 100 %;
+    height: 70px;
+    bottom: 0;
+    border - radius: 10px;
+    box - shadow:
+    0 10px 25px rgba(0, 0, 0, 0.4),
+        inset 0 5px 15px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.gift - 1 .gift - body {
+    background: linear - gradient(135deg, #ff3366, #ff6699, #ff3366);
+}
+
+.gift - 2 .gift - body {
+    background: linear - gradient(135deg, #4dccff, #66e0ff, #4dccff);
+}
+
+.gift - 3 .gift - body {
+    background: linear - gradient(135deg, #df2408, #c91d0a, #d7420b);
+}
+
+.gift - lid {
+    position: absolute;
+    width: 100 %;
+    height: 30px;
+    top: 0;
+    border - radius: 10px 10px 0 0;
+    box - shadow:
+    0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 5px 12px rgba(255, 255, 255, 0.2);
+    transform - origin: bottom;
+    transition: transform 0.3s ease;
+}
+
+.gift: hover.gift - lid {
+    transform: rotateX(-40deg);
+}
+
+.gift - 1 .gift - lid {
+    background: linear - gradient(135deg, #ff6699, #ff3366, #ff6699);
+}
+
+.gift - 2 .gift - lid {
+    background: linear - gradient(135deg, #66e0ff, #4dccff, #66e0ff);
+}
+
+.gift - 3 .gift - lid {
+    background: linear - gradient(135deg, #f13308, #e22305, #eb0d05);
+}
+
+.gift - ribbon {
+    position: absolute;
+    background: #ffcc00;
+    z - index: 2;
+    box - shadow:
+    0 0 12px rgba(255, 204, 0, 0.7),
+        inset 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.ribbon - horizontal {
+    width: 100 %;
+    height: 12px;
+    top: 50 %;
+    transform: translateY(-50 %);
+}
+
+.ribbon - vertical {
+    width: 12px;
+    height: 100 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+}
+
+.gift - bow {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #f2c512;
+    border - radius: 50 %;
+    top: 50 %;
+    left: 50 %;
+    transform: translate(-50 %, -50 %);
+    z - index: 3;
+    box - shadow:
+    0 0 20px rgba(255, 204, 0, 0.8),
+        inset 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+/* Enhanced Letter Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100 %;
+    height: 100 %;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop - filter: blur(10px);
+    display: none;
+    align - items: center;
+    justify - content: center;
+    z - index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+    overflow - y: auto;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal - content {
+    background: linear - gradient(135deg, rgba(11, 29, 42, 0.98), rgba(2, 8, 13, 0.98));
+    width: 90 %;
+    max - width: 500px;
+    max - height: 90vh;
+    border - radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box - shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    overflow - y: auto;
+}
+
+.modal.active.modal - content {
+    transform: scale(1);
+}
+
+.modal - close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ff3366;
+    font - size: 2rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    border - radius: 50 %;
+    transition: all 0.3s;
+    z - index: 1001;
+}
+
+.modal - close:hover {
+    background: rgba(255, 51, 102, 0.1);
+    transform: rotate(90deg);
+}
+
+.modal - header {
+    text - align: center;
+    margin - bottom: 25px;
+    position: relative;
+    padding - bottom: 15px;
+}
+
+.modal - header h2 {
+    font - family: 'Mountains of Christmas', cursive;
+    font - size: 2.2rem;
+    color: #ffcc00;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    gap: 10px;
+    margin - bottom: 10px;
+}
+
+.modal - header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20 %;
+    right: 20 %;
+    height: 2px;
+    background: linear - gradient(90deg, transparent, #ff3366, transparent);
+}
+
+/* Enhanced Letter Content */
+.letter - container {
+    background: rgba(255, 255, 255, 0.05);
+    border - radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.letter - container::before {
+    content: '';
+    position: absolute;
+    top: -50 %;
+    left: -50 %;
+    width: 200 %;
+    height: 200 %;
+    background: radial - gradient(circle, rgba(255, 204, 0, 0.1), transparent 70 %);
+    z - index: 0;
+}
+
+.letter - content {
+    position: relative;
+    z - index: 1;
+}
+
+.letter - envelope {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px;
+    height: 60px;
+    background: linear - gradient(135deg, #ff3366, #ff6699);
+    clip - path: polygon(0 % 0 %, 100 % 0 %, 100 % 100 %, 50 % 70 %, 0 % 100 %);
+    transform: rotate(15deg);
+    box - shadow: 0 5px 20px rgba(255, 51, 102, 0.4);
+}
+
+.letter - stamp {
+    position: absolute;
+    bottom: -15px;
+    left: -15px;
+    width: 50px;
+    height: 50px;
+    background: linear - gradient(135deg, #4dccff, #66e0ff);
+    border - radius: 50 %;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    color: white;
+    font - size: 1.2rem;
+    box - shadow: 0 5px 15px rgba(77, 204, 255, 0.4);
+    transform: rotate(-10deg);
+}
+
+.letter - text {
+    font - family: 'Dancing Script', cursive;
+    font - size: 1.4rem;
+    line - height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    margin - bottom: 20px;
+    text - align: justify;
+}
+
+.letter - text p {
+    margin - bottom: 15px;
+    position: relative;
+    padding - left: 15px;
+}
+
+.letter - text p::before {
+    content: '❄️';
+    position: absolute;
+    left: -15px;
+    top: 0;
+    font - size: 0.8rem;
+}
+
+.letter - hearts {
+    display: flex;
+    justify - content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.letter - heart {
+    color: #ff3366;
+    font - size: 1.5rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+.letter - heart: nth - child(2) {
+    animation - delay: 0.3s;
+}
+
+.letter - heart: nth - child(3) {
+    animation - delay: 0.6s;
+}
+
+.letter - signature {
+    text - align: right;
+    font - family: 'Dancing Script', cursive;
+    font - size: 1.8rem;
+    color: #ffcc00;
+    margin - top: 25px;
+    padding - top: 15px;
+    border - top: 1px dashed rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.letter - signature::before {
+    content: '🎄';
+    position: absolute;
+    left: 0;
+    top: 50 %;
+    transform: translateY(-50 %);
+    font - size: 1.5rem;
+}
+
+.photo - frame {
+    width: 100 %;
+    height: 300px;
+    background: linear - gradient(45deg, #8B4513, #D2691E, #8B4513);
+    border - radius: 15px;
+    display: flex;
+    align - items: center;
+    justify - content: center;
+    border: 15px solid #5D2906;
+    box - shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.photo - frame::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear - gradient(45deg, #ffcc00, #ff9933, #ffcc00);
+    z - index: -1;
+    border - radius: 20px;
+    opacity: 0.4;
+}
+
+.photo - content {
+    width: 85 %;
+    height: 85 %;
+    background: linear - gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.95));
+    border - radius: 8px;
+    display: flex;
+    flex - direction: column;
+    align - items: center;
+    justify - content: center;
+    color: #333;
+    text - align: center;
+    padding: 20px;
+}
+
+.photo - content i {
+    font - size: 3.5rem;
+    color: #ff3366;
+    margin - bottom: 15px;
+    animation: heartbeat 2s infinite;
+}
+
+.photo - title {
+    font - family: 'Dancing Script', cursive;
+    font - size: 1.8rem;
+    margin - bottom: 10px;
+    color: #222;
+}
+
+.photo - date {
+    font - size: 1rem;
+    color: #666;
+    font - family: 'Poppins', sans - serif;
+}
+
+.surprise - content {
+    text - align: center;
+    padding: 20px;
+}
+
+.surprise - icon {
+    font - size: 4rem;
+    color: #4dccff;
+    margin - bottom: 20px;
+    animation: float 3s ease -in -out infinite;
+}
+
+.surprise - text {
+    font - size: 1.1rem;
+    line - height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    margin - bottom: 20px;
+}
+
+.magic - button {
+    background: linear - gradient(135deg, #ff3366, #ffcc00);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border - radius: 50px;
+    font - size: 1.1rem;
+    font - weight: 600;
+    cursor: pointer;
+    margin - top: 15px;
+    transition: all 0.3s;
+    box - shadow: 0 8px 20px rgba(255, 51, 102, 0.4);
+}
+
+.magic - button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box - shadow: 0 12px 25px rgba(255, 51, 102, 0.6);
+}
+
+/* Footer */
+.footer {
+    text - align: center;
+    padding: 15px;
+    color: #4dccff;
+    font - size: 0.8rem;
+    position: relative;
+    z - index: 10;
+    opacity: 0.8;
+    margin - top: auto;
+}
+
+/* Animations */
+@keyframes glow {
+    0 % {
+        text- shadow: 0 0 20px currentColor;
+}
+
+100 % {
+    text- shadow: 0 0 30px currentColor, 0 0 40px currentColor;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes starGlow {
+    0 % {
+        transform: translateX(-50 %) scale(1);
+        filter: brightness(1);
+    }
+
+    100 % {
+        transform: translateX(-50 %) scale(1.2);
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes lightTwinkle {
+    0 % {
+        opacity: 0.3;
+        transform: scale(0.8);
+        filter: brightness(0.8);
+    }
+
+    100 % {
+        opacity: 1;
+        transform: scale(1.3);
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes ornamentFloat {
+
+    0 %,
+        100 % {
+            transform: translateY(0);
+        }
+
+    50 % {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes float {
+
+    0 %,
+        100 % {
+            transform: translateY(0);
+        }
+
+    50 % {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pomBob {
+
+    0 %,
+        100 % {
+            transform: translateX(-50 %) scale(1);
+        }
+
+    50 % {
+        transform: translateX(-50 %) scale(1.2);
+    }
+}
+
+@keyframes blink {
+
+    0 %,
+        90 %,
+        100 % {
+            transform: scaleY(1);
+        }
+
+    95 % {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes armWave {
+
+    0 %,
+        100 % {
+            transform: rotate(30deg);
+        }
+
+    50 % {
+        transform: rotate(40deg);
+    }
+}
+
+@keyframes armWaveRight {
+
+    0 %,
+        100 % {
+            transform: rotate(-30deg);
+        }
+
+    50 % {
+        transform: rotate(-40deg);
+    }
+}
+
+@keyframes giftFloat {
+
+    0 %,
+        100 % {
+            transform: translateY(0) rotate(0deg);
+        }
+
+    25 % {
+        transform: translateY(-20px) rotate(- 3deg);
+}
+
+75 % {
+    transform: translateY(-10px) rotate(3deg);
+}
+}
+
+@keyframes heartbeat {
+
+    0 %,
+        100 % {
+            transform: scale(1);
+        }
+
+    50 % {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive */
+@media(max - width: 992px) {
+    .main - content {
+        grid - template - columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
+    }
+
+    .tree - side,
+    .snowman - side {
+        justify - content: center;
+        height: 50vh;
+    }
+
+    .gifts - section {
+        position: relative;
+        bottom: auto;
+        margin - top: 30px;
+        justify - content: center;
+    }
+
+
+}
+
+@media(max - width: 768px) {
+    .control - panel {
+        top: 10px;
+        right: 10px;
+    }
+
+    .controls - content {
+        top: 80px;
+        right: 10px;
+        width: calc(100vw - 20px);
+        max - width: 300px;
+    }
+
+    .control - btn {
+        width: 45px;
+        height: 45px;
+        font - size: 1rem;
+    }
+
+    .modal - content {
+        padding: 20px;
+    }
+
+    .letter - text {
+        font - size: 1.2rem;
+    }
+
+    .gift {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media(max - width: 480px) {
+    .header {
+        padding: 15px 0;
+    }
+
+    .title {
+        font - size: 2.5rem;
+    }
+
+    .subtitle {
+        font - size: 1rem;
+    }
+
+    .main - content {
+        padding: 0 10px;
+    }
+
+    .gifts - section {
+        gap: 10px;
+    }
+
+    .gift {
+        width: 70px;
+        height: 70px;
+    }
+
+    .tree - container,
+    .snowman - container {
+        width: 90 %;
+        height: 40vh;
+    }
+}
+
+@media(orientation: landscape) and(max - height: 600px) {
+    .header {
+        padding: 10px 0;
+    }
+
+    .title {
+        font - size: 2rem;
+    }
+
+    .main - content {
+        grid - template - columns: 1fr 1fr;
+        margin - bottom: 80px;
+    }
+
+    .gifts - section {
+        bottom: 10px;
+    }
+}
